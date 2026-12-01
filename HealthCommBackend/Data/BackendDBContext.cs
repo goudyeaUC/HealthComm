@@ -185,6 +185,46 @@ namespace HealthCommBackend.Data
             }
             );
 
+            // Seed sample prescriptions for demonstration (patient: Alex Johnson, prescriber: Jane Smith).
+            // PatientId and PrescriberId are the shadow foreign keys to ApplicationUser.
+            // Dates are fixed because seed data cannot use DateTime.UtcNow.
+            modelBuilder.Entity<Prescription>().HasData(
+                new
+                {
+                    Id = 1,
+                    PatientId = "patient-user-001",
+                    PrescriberId = "practitioner-user-001",
+                    MedicationName = "Lisinopril",
+                    Instructions = "10mg once daily",
+                    SNOMEDDrugCode = "386873009",
+                    ReasonForPrescription = "Hypertension",
+                    SNOMEDReasonCode = "38341003",
+                    DatePrescribed = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc),
+                    ExpirationDate = new DateTime(2027, 12, 31, 0, 0, 0, DateTimeKind.Utc),
+                    DateFilled = (DateTime?)null,
+                    ActiveStatus = "active",
+                    RefillsRemaining = 3,
+                    LastSyncedAt = (DateTime?)null
+                },
+                new
+                {
+                    Id = 2,
+                    PatientId = "patient-user-001",
+                    PrescriberId = "practitioner-user-001",
+                    MedicationName = "Metformin",
+                    Instructions = "500mg twice daily with meals",
+                    SNOMEDDrugCode = "372567009",
+                    ReasonForPrescription = "Type 2 diabetes mellitus",
+                    SNOMEDReasonCode = "44054006",
+                    DatePrescribed = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc),
+                    ExpirationDate = new DateTime(2027, 12, 31, 0, 0, 0, DateTimeKind.Utc),
+                    DateFilled = (DateTime?)null,
+                    ActiveStatus = "active",
+                    RefillsRemaining = 0,
+                    LastSyncedAt = (DateTime?)null
+                }
+            );
+
 
         }
 

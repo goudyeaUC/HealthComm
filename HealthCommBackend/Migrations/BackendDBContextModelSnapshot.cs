@@ -392,6 +392,38 @@ namespace HealthCommBackend.Migrations
                     b.HasIndex("PrescriberId");
 
                     b.ToTable("Prescriptions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ActiveStatus = "active",
+                            DatePrescribed = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ExpirationDate = new DateTime(2027, 12, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Instructions = "10mg once daily",
+                            MedicationName = "Lisinopril",
+                            PatientId = "patient-user-001",
+                            PrescriberId = "practitioner-user-001",
+                            ReasonForPrescription = "Hypertension",
+                            RefillsRemaining = 3,
+                            SNOMEDDrugCode = "386873009",
+                            SNOMEDReasonCode = "38341003"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ActiveStatus = "active",
+                            DatePrescribed = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ExpirationDate = new DateTime(2027, 12, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Instructions = "500mg twice daily with meals",
+                            MedicationName = "Metformin",
+                            PatientId = "patient-user-001",
+                            PrescriberId = "practitioner-user-001",
+                            ReasonForPrescription = "Type 2 diabetes mellitus",
+                            RefillsRemaining = 0,
+                            SNOMEDDrugCode = "372567009",
+                            SNOMEDReasonCode = "44054006"
+                        });
                 });
 
             modelBuilder.Entity("HealthCommBackend.Models.RefillRequest", b =>
