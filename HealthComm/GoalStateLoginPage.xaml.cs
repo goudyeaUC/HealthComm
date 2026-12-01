@@ -46,9 +46,16 @@ public partial class GoalStateLoginPage : ContentPage
                 await DisplayAlert(
                     "Success", "Login successful.", "OK");
 
-                // Navigate to the correct dashboard after login.
-                // For example:
-                // await Shell.Current.GoToAsync(nameof(PatientDashboardPage));
+                // Navigate to the patient dashboard after login, passing the email
+                // so the dashboard and prescriptions page can look up this user.
+                // NOTE: credentials are not verified yet; see the TODO above.
+                var email = EmailEntry.Text.Trim();
+                await Shell.Current.GoToAsync(nameof(MainPage),
+                    new Dictionary<string, object>
+                    {
+                        { "username", email },
+                        { "useremail", email }
+                    });
             }
             else
             {
