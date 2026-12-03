@@ -31,6 +31,8 @@ builder.Services.AddScoped<IUserRegistrationService, LoginService>();
 
 builder.Services.AddTransient<IEmailSender<ApplicationUser>, TwoFactorEmailService>();
 
+builder.Services.AddScoped<WaitTimeService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
