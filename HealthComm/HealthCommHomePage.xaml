@@ -93,7 +93,7 @@ VerticalOptions="Start">
 
                 <Button
             Grid.Column="0"
-            Text="Practitioner Wait Time"
+            Text="Live Wait Times"
             HeightRequest="55"
             CornerRadius="10"
             HorizontalOptions="Fill"

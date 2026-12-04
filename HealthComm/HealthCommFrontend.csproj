@@ -79,6 +79,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="PatientDashboardPage.xaml.cs">
+	    <DependentUpon>PatientDashboardPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="PatientRegistrationPage.xaml.cs">
 	    <DependentUpon>PatientRegistrationPage.xaml</DependentUpon>
 	  </Compile>
@@ -91,9 +94,6 @@
 	  <MauiXaml Update="AppointmentManagerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="GoalStateLoginPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
 	  <MauiXaml Update="HealthCommHomePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -101,6 +101,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="LoginPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="PatientDashboardPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="PatientRegistrationPage.xaml">
